@@ -105,7 +105,7 @@ The filter restoration failure maps to a confirmed product defect documented in 
 
 **Result: 2 total — 2 passed, 0 failed**
 
-The second provided stub (`job-summary.store.selectors.spec.ts`) was not completed per the challenge instructions ("pick one"). It is worth noting that the commented-out selectors tests only cover the `selectedRegion === null` case — they would not have caught BUG-005, whose root cause is an empty string `""` being treated differently from `null` in the filter selector. This illustrates how a missing edge case in unit tests allowed the defect to surface at the E2E layer instead.
+The second stub (`job-summary.store.selectors.spec.ts`) was not completed per the challenge instructions ("pick one"). 
 
 ---
 
