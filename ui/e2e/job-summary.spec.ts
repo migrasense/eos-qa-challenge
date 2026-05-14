@@ -39,4 +39,20 @@ test.describe('Job Status Summary UI', () => {
     await expect(page.getByText('Permian Basin Alpha')).toBeVisible();
     await expect(page.getByText('Eagle Ford')).toBeVisible();
   });
+
+  test('renders status badges with expected colors', async ({ page }) => {
+    await page.goto('/');
+  
+    const activeBadge = page.getByText('Active').first();
+    const plannedBadge = page.getByText('Planned').first();
+    const completeBadge = page.getByText('Complete').first();
+  
+    await expect(activeBadge).toBeVisible();
+    await expect(plannedBadge).toBeVisible();
+    await expect(completeBadge).toBeVisible();
+  
+    await expect(activeBadge).toHaveClass(/green|success|active/i);
+    await expect(plannedBadge).toHaveClass(/blue|planned|info/i);
+    await expect(completeBadge).toHaveClass(/gray|grey|complete/i);
+  });
 });

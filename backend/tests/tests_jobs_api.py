@@ -104,3 +104,48 @@ def test_malformed_job_id_does_not_return_500():
     response = client.get("/api/jobs/*&^&")
 
     assert response.status_code != 500
+
+def test_jobs_response_shape_and_types():
+    response = client.get("/api/jobs")
+
+    assert response.status_code == 200
+
+    data = response.json()
+    assert len(data) > 0
+
+    job = data[0]
+
+    assert isinstance(job["job_id"], str)
+    assert isinstance(job["pad_name"], str)
+    assert isinstance(job["status_name"], str)
+    assert isinstance(job["region_name"], str)
+    assert isinstance(job["plan_start_date"], str)
+    assert isinstance(job["days_planned"], int)
+    assert isinstance(job["percent_complete"], int)
+
+
+def test_combined_filters_positive_match():
+    response = client.get("/api/jobs?region=Permian&status=Active")
+
+    assert response.status_code == 200
+
+    data = response.json()
+    assert len(data) > 0
+
+    for job in data:
+        assert job["region_name"] == "Permian"
+        assert job["status_name"] == "Active"
+
+
+def test_empty_string_filters_do_not_crash():
+    response = client.get("/api/jobs?region=&status=")
+
+    assert response.status_code == 200
+    assert isinstance(response.json(), list)
+
+
+def test_whitespace_filter_does_not_crash():
+    response = client.get("/api/jobs?region=%20Permian")
+
+    assert response.status_code == 200
+    assert isinstance(response.json(), list)
