@@ -1,4 +1,4 @@
-# EOS QA Engineering Assessment
+# Marjorie Ivy QA Assessment
 
 ---
 
