@@ -1,0 +1,34 @@
+<div style="margin-bottom: 16px;">
+  <label for="region-filter" style="margin-right: 8px; font-weight: 600;">Region</label>
+  <select id="region-filter" (change)="onRegionChange($event)">
+    <option value="">All Regions</option>
+    @for (region of (regions$ | async) ?? []; track region) {
+      <option [value]="region">{{ region }}</option>
+    }
+  </select>
+</div>
+
+<table style="width: 100%; border-collapse: collapse; background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.1);">
+  <thead>
+    <tr style="background: #f4f5f7; text-align: left;">
+      <th style="padding: 10px 14px;">Job Name</th>
+      <th style="padding: 10px 14px;">Status</th>
+      <th style="padding: 10px 14px;">Region</th>
+      <th style="padding: 10px 14px;">Days Planned</th>
+      <th style="padding: 10px 14px;">% Complete</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of (filteredItems$ | async) ?? []; track item.jobId) {
+      <tr style="border-top: 1px solid #ebecf0;">
+        <td style="padding: 10px 14px;">{{ item.padName }}</td>
+        <td style="padding: 10px 14px;">
+          <span [class]="item.statusName | statusBadge">{{ item.statusName }}</span>
+        </td>
+        <td style="padding: 10px 14px;">{{ item.regionName }}</td>
+        <td style="padding: 10px 14px;">{{ item.daysPlanned }}</td>
+        <td style="padding: 10px 14px;">{{ item.percentComplete }}%</td>
+      </tr>
+    }
+  </tbody>
+</table>

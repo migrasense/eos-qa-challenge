@@ -1,0 +1,12 @@
+ui/node_modules/
+ui/dist/
+ui/.angular/
+ui/*.js.map
+ui/coverage
+
+# Playwright
+ui/playwright-report/
+ui/test-results/
+
+# macOS
+.DS_Store
